@@ -12,7 +12,7 @@ Most of us have seen and solved this question: If
 
 $$ x^{x^{x^{.^{.^{.}}}}} = 2, $$
 
-what is *x*? The inteneded solution entails onserving that the exponent of the bottom *"x"* is the same as the whole expression, thus $x^2 = 2, x = \sqrt{2}$. However, someone noticed that if the problem had instead specified that
+what is *x*? The intended solution entails observing that the exponent of the bottom *"x"* is the same as the whole expression, thus $x^2 = 2, x = \sqrt{2}$. However, someone noticed that if the problem had instead specified that
 
 $$ x^{x^{x^{.^{.^{.}}}}} = 4, $$
 

@@ -26,14 +26,14 @@ A collection of probability puzzles and decision problems.
 
 ## Sequential Processes
 
-- [Penney's Game](puzzle01.md)  
+- [Penney's Game](puzzle06.md)  
   *Non-transitive coin patterns*
 
 ---
 
 ## Combinatorics
 
-- [Subset of Subsets](puzzle06.md)  
+- [Subset of Subsets](puzzle01.md)  
   *A clever application of the pigeonhole principle*
 
 ---
