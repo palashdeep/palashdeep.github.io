@@ -1,0 +1,256 @@
+/* Visual theme. Styling only: page text lives in the Markdown files. */
+@import url("https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap");
+
+:root {
+  --felt: #0f4a3c;
+  --panel-pad: 1.4rem;
+  --card-red: #b3202c;
+  --serif: "STIX Two Text", "Times New Roman", serif;
+  /* Binomial(12, 1/2): bar heights are the actual probabilities */
+  --binomial: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 257 200' fill='%233f8a73'%3E%3Crect x='0' y='198.0' width='17' height='2.0'/%3E%3Crect x='20' y='197.4' width='17' height='2.6'/%3E%3Crect x='40' y='185.7' width='17' height='14.3'/%3E%3Crect x='60' y='152.4' width='17' height='47.6'/%3E%3Crect x='80' y='92.9' width='17' height='107.1'/%3E%3Crect x='100' y='28.6' width='17' height='171.4'/%3E%3Crect x='120' y='0.0' width='17' height='200.0'/%3E%3Crect x='140' y='28.6' width='17' height='171.4'/%3E%3Crect x='160' y='92.9' width='17' height='107.1'/%3E%3Crect x='180' y='152.4' width='17' height='47.6'/%3E%3Crect x='200' y='185.7' width='17' height='14.3'/%3E%3Crect x='220' y='197.4' width='17' height='2.6'/%3E%3Crect x='240' y='198.0' width='17' height='2.0'/%3E%3C/svg%3E");
+}
+
+[data-md-color-primary="custom"] {
+  --md-primary-fg-color: var(--felt);
+  --md-primary-fg-color--light: #1c6a57;
+  --md-primary-fg-color--dark: #0a352b;
+  --md-primary-bg-color: #fff;
+  --md-primary-bg-color--light: #ffffffc2;
+}
+
+[data-md-color-scheme="default"] {
+  --md-default-fg-color: #1a2320;
+  --md-default-fg-color--light: #55625d;
+  --md-typeset-a-color: #0f6b52;
+  --md-accent-fg-color: var(--card-red);
+  --md-accent-fg-color--transparent: #b3202c14;
+  --panel: #edf4f1;
+  --line: #d3dfda;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-hue: 165;
+  --md-default-fg-color: #e3eae7;
+  --md-default-fg-color--light: #a5b3ae;
+  --md-default-bg-color: #131b19;
+  --md-typeset-a-color: #82cdb1;
+  --md-accent-fg-color: #f08c90;
+  --md-accent-fg-color--transparent: #f08c901f;
+  --panel: #1c2926;
+  --line: #31423d;
+}
+
+/* Reading text */
+.md-typeset {
+  font-family: var(--serif);
+  font-size: .92rem;
+  line-height: 1.62;
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  color: var(--md-default-fg-color);
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: -.012em;
+  line-height: 1.2;
+}
+
+.md-typeset h1 { font-size: 2.1rem; margin-bottom: 1rem; }
+.md-typeset h2 { font-size: 1.45rem; margin: 2.4rem 0 .8rem; }
+.md-typeset h3 { font-size: 1.12rem; margin: 1.9rem 0 .6rem; }
+
+.md-typeset a:not(.md-button):not(.headerlink) {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: .18em;
+}
+
+.md-typeset hr { border-color: var(--line); }
+
+.md-typeset pre > code { border-radius: .3rem; }
+
+.md-typeset .md-button {
+  border-radius: .3rem;
+  font-family: var(--md-text-font-family);
+  font-size: .8rem;
+}
+
+.md-typeset .md-button--primary:is(:focus, :hover) {
+  background: var(--card-red);
+  border-color: var(--card-red);
+  color: #fff;
+}
+
+.md-typeset details {
+  background: var(--panel);
+  border: 0;
+  border-radius: .3rem;
+  box-shadow: none;
+  font-size: .85rem;
+}
+
+/* Plots and the coin game are drawn on white, so keep white behind them */
+.md-typeset article img[src*="pics/"],
+.md-content__inner img[src*="pics/"] {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+  display: block;
+  margin: 1.4rem auto;
+  padding: .6rem;
+}
+
+.md-content__inner iframe {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+}
+
+/* Header and navigation */
+.md-header, .md-header--shadow { box-shadow: none; }
+.md-header__title { font-family: var(--serif); font-size: 1rem; }
+.md-tabs__link { font-size: .74rem; opacity: .8; }
+.md-tabs__item--active .md-tabs__link { font-weight: 700; opacity: 1; }
+.md-search__form { border-radius: .3rem; }
+.md-nav { font-size: .72rem; }
+.md-nav__link--active { font-weight: 700; }
+.md-footer { background: var(--felt); color: #fff; }
+.md-footer-meta { background: #0a352b; }
+
+/* Puzzle pages: the question and the takeaway each get a panel */
+.md-content__inner:has(> #problem-statement) > hr { display: none; }
+.md-content__inner:has(> #problem-statement) > h1 + p { margin-bottom: .2rem; }
+.md-content__inner:has(> #problem-statement) > h1 + p + p {
+  color: var(--md-default-fg-color--light);
+  margin-top: 0;
+}
+
+.md-typeset #problem-statement,
+.md-typeset #problem-statement ~ :is(p, ul, ol, div):not(#problem-statement ~ hr ~ *),
+.md-typeset #key-insight,
+.md-typeset #key-insight ~ :is(p, ul, ol, div):not(#key-insight ~ hr ~ *) {
+  background: var(--panel);
+  margin-block: 0;
+  margin-inline: 0;
+  padding: .35rem var(--panel-pad);
+}
+
+.md-typeset #problem-statement ~ :is(ul, ol):not(#problem-statement ~ hr ~ *),
+.md-typeset #key-insight ~ :is(ul, ol):not(#key-insight ~ hr ~ *) {
+  padding-inline-start: 1.6rem;
+}
+
+.md-typeset :is(#problem-statement, #key-insight) {
+  border-radius: .5rem .5rem 0 0;
+  margin-top: 1.8rem;
+  padding-top: 1.3rem;
+}
+
+/* Last element of each panel: the one right before a rule, or the page end */
+.md-typeset #problem-statement ~ :has(+ hr):not(#problem-statement ~ hr ~ *),
+.md-typeset #key-insight ~ :has(+ hr):not(#key-insight ~ hr ~ *),
+.md-typeset #key-insight ~ :last-child:not(#key-insight ~ hr ~ *) {
+  border-radius: 0 0 .5rem .5rem;
+  margin-bottom: 1.8rem;
+  padding-bottom: 1.3rem;
+}
+
+/* Home */
+.md-main__inner:has(#puzzles-in-probability) { margin-top: 0; }
+.md-content__inner:has(> #puzzles-in-probability) { padding-top: 0; }
+.md-content__inner:has(> #puzzles-in-probability)::before { display: none; }
+.md-content__inner:has(> #puzzles-in-probability) > hr { display: none; }
+
+.md-main:has(#puzzles-in-probability) { overflow-x: clip; }
+
+.md-typeset #puzzles-in-probability,
+.md-typeset #puzzles-in-probability + p {
+  /* paints the band edge to edge without affecting layout */
+  border-image: conic-gradient(var(--felt) 0 0) fill 0 / 0 / 0 100vmax;
+  color: #fff;
+  margin: 0;
+}
+
+.md-typeset #puzzles-in-probability {
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  letter-spacing: -.025em;
+  line-height: 1.05;
+  padding: 3.6rem 0 .9rem;
+}
+
+.md-typeset #puzzles-in-probability + p {
+  font-size: 1.05rem;
+  margin-top: -1px;
+  padding-bottom: 4rem;
+  position: relative;
+}
+
+.md-typeset #puzzles-in-probability + p::after {
+  background: var(--binomial) bottom right / contain no-repeat;
+  bottom: 0;
+  content: "";
+  height: 9.5rem;
+  position: absolute;
+  right: 0;
+  width: 12.3rem;
+}
+
+.md-typeset .grid.cards {
+  gap: .8rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+}
+
+.md-typeset .grid.cards > ul > li {
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  padding: 1.1rem 1.2rem;
+  position: relative;
+}
+
+.md-typeset .grid.cards > ul > li:is(:hover, :focus-within) {
+  border-color: var(--md-typeset-a-color);
+  box-shadow: none;
+}
+
+.md-typeset .grid.cards strong { font-size: 1.08rem; }
+.md-typeset .grid.cards .twemoji { color: var(--md-accent-fg-color); }
+/* the whole card follows its Read link */
+.md-typeset .grid.cards a::after { content: ""; inset: 0; position: absolute; }
+
+/* Puzzle index */
+.md-content__inner:has(> #puzzle-index) ul { list-style: none; margin: 0; }
+.md-content__inner:has(> #puzzle-index) ul li { margin: 0 0 .9rem; }
+.md-content__inner:has(> #puzzle-index) li p { margin: 0; }
+.md-content__inner:has(> #puzzle-index) li a { font-size: 1.05rem; font-weight: 600; }
+.md-content__inner:has(> #puzzle-index) li em {
+  color: var(--md-default-fg-color--light);
+  font-style: normal;
+}
+
+@media screen and (min-width: 76.25em) {
+  /* the home page is short; the tabs already cover navigation */
+  .md-main__inner:has(#puzzles-in-probability) > .md-sidebar { display: none; }
+  .md-content__inner:has(> #puzzles-in-probability) { margin-inline: .8rem; }
+  .md-content__inner:has(> #puzzles-in-probability) > :is(p, details) { max-width: 38rem; }
+  .md-typeset #puzzles-in-probability + p { max-width: none; }
+
+  .md-content__inner:has(> #puzzle-index) {
+    column-gap: 1.6rem;
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+  }
+  .md-content__inner:has(> #puzzle-index)::before { grid-column: 1 / -1; }
+  .md-content__inner:has(> #puzzle-index) > :is(h1, p, hr) { grid-column: 1 / -1; }
+  .md-content__inner:has(> #puzzle-index) > hr { margin: .6rem 0 1.4rem; width: 100%; }
+  .md-content__inner:has(> #puzzle-index) > h2 { font-size: 1.15rem; margin: 0; }
+}
+
+@media screen and (max-width: 44.9375em) {
+  .md-typeset #puzzles-in-probability { padding-top: 2.2rem; }
+  .md-typeset #puzzles-in-probability + p { padding-bottom: 7.5rem; }
+  .md-typeset #puzzles-in-probability + p::after { height: 6rem; width: 7.8rem; }
+  :root { --panel-pad: 1rem; }
+}
